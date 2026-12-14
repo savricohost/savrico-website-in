@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: savrico
+      POSTGRES_PASSWORD: savrico_local_password
+      POSTGRES_DB: savrico
+    ports: ["5432:5432"]
+    volumes: ["savrico_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U savrico -d savrico"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  savrico_pgdata:
