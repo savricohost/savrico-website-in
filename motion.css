@@ -1,0 +1,27 @@
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes signal{from{stroke-dashoffset:360}to{stroke-dashoffset:0}}
+.consult{background:#102132;color:white;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.consult h2{margin-bottom:22px}.consult p{color:#c5d6df;font-size:17px;min-height:5em}
+.consult small,.consult a{color:#8ddfec}
+.steps{display:flex;gap:20px;border-bottom:1px solid #ffffff33}
+.steps button{padding:14px 0;border-bottom:3px solid transparent;color:#b5c4d0}
+.steps [aria-pressed=true]{border-color:#78dbed;color:white}
+.network{background:radial-gradient(ellipse,#1a4056,transparent 70%);width:100%;overflow:visible}
+.network text{font:600 16px Manrope,Arial;fill:white;text-anchor:middle}
+.network polygon{fill:#142f44;stroke:#48647b;stroke-width:1.5}
+.network .active polygon{stroke:#80ecfa;fill:#18465a;filter:drop-shadow(0 0 10px #46cbef55)}
+.network .pulse{stroke:#7beaff;stroke-width:3;stroke-dasharray:18 342}
+@media(max-width:800px){.consult{grid-template-columns:1fr}.network{max-width:480px;margin:auto}.steps{gap:14px}.steps button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.25s}
+.hero>div>*,.feature>div,.directory h1,dialog[open],details[open] p,.enter{animation:rise .55s ease-out backwards}
+.hero h1{animation-delay:.09s}.hero p{animation-delay:.17s}.hero .actions{animation-delay:.24s}
+.plant,.feature img{animation:reveal .85s cubic-bezier(.16,1,.3,1)}
+.network .pulse{animation:signal 1.5s ease-in-out 2}
+.network polygon,.cta b,.gallery b{transition:all .32s}
+.cta:hover b,.gallery a:hover b{transform:translate(3px,-2px)}
+header{view-transition-name:topbar}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.gallery a:hover img{transform:none}}

@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href=mark.svg><title>Automation architecture | Savrico</title>
+<link rel=stylesheet href="base.css"><link rel=stylesheet href="premium.css">
+
+<link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><main><header><a class=logo href="index.html"><img src="savrico.svg" alt="Savrico"></a>
+<nav id=links onclick="this.classList.remove('open')"><a href="index.html#solutions">Solutions</a><a href="index.html#operations">SCM & production</a><a href="industries.html">Industries</a><a href="machines.html">Machines</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><a class=cta href="index.html?focus=Industrial%20automation#project">Plan a project <b>↗</b></a><button id=menu aria-label="Toggle menu" onclick="links.classList.toggle('open')">☰</button></header></main><section class="feature"><div><small>Automation architecture</small><h1>From sensor to production record</h1><p>A tank supplies a bottle filler. When the filler speeds up, the tank level falls. Follow the signal through five parts of the system to see how the pump responds and what the production team records.</p><a class=cta href="#loop">Explore the control loop ↓</a></div><img src="cell3.jpg" alt="Filling heads dispensing juice into bottles"></section>
+<section id="loop"><small>Interactive example · Beverage line</small><h2>Where does control happen?</h2>
+<div class=study><div>
+<p>Select a component to read its engineering notes. The sensor, controller and drive form a local feedback loop. The operator panel and production systems exchange information with that loop.</p>
+<div class=pathway>
+<a href="#field">01　Level transmitter <span>56% full ↓</span></a>
+<a href="#logic">02　Local controller <span>60% target ↓</span></a>
+<a href="#drive">03　Inlet pump drive <span>Increase flow ↺</span></a>
+<a href="#supervision">04　HMI & SCADA <span>Local trend ↗</span></a>
+<a href="#records">05　MES & historian <span>Batch record ↗</span></a>
+</div></div>
+<aside><small>Simulated network</small><h3>What if the WAN fails?</h3><p>In this example, the controller, panel and gateway are on site. A remote historian receives samples over the wide area network (WAN).</p>
+<button class=cta id="wan">Disconnect WAN</button>
+<div aria-live="polite"><h3 id="status">Connected</h3><p id="effect">The gateway forwards time-stamped readings to the remote historian. The local controller regulates the tank level.</p></div>
+<a href="#records">Review outage planning ↓</a></aside></div></section>
+<section class=notes>
+<article id="field"><small>01 · Measurement</small><h2>Field devices & IIoT sensors</h2>
+<p>Field instruments turn physical conditions into signals. Industrial Internet of Things (IIoT) devices can also report diagnostics such as low battery, calibration status or vibration trends.</p>
+<h3>Choosing an instrument</h3><ul>
+<li><strong>Temperature and pressure.</strong> Resistance temperature detectors measure process temperature. Thermocouples suit many high-temperature duties. Pressure transmitters monitor pump discharge, while differential pressure can indicate filter loading.</li>
+<li><strong>Flow and level.</strong> Magnetic meters measure conductive liquids. Coriolis meters measure mass flow. Radar instruments measure level without touching the liquid. Hydrostatic level estimates depend on fluid density.</li>
+<li><strong>Position and composition.</strong> Proximity switches confirm end positions and encoders track motion. Analyzers measure properties such as pH or dissolved oxygen. Conductivity can indicate concentration when calibrated for a specific mixture and temperature.</li></ul>
+<p><strong>Signal check.</strong> A linear transmitter scaled from 4–20 mA to 0–100% level sends 12.96 mA at 56%. The input module converts that current into engineering units. The controller checks signal quality before using the value. A failed signal must be distinguishable from an empty tank.</p></article>
+<article id="logic"><small>02 · Real-time control</small><h2>PLCs, PACs & distributed control</h2>
+<p>Controllers read inputs, run scheduled logic and update outputs. Engineers choose task timing to match the process response and verify that the controller can meet its deadlines under load.</p>
+<ul><li><strong>Programmable logic controller (PLC).</strong> Often used for individual machines, packaged skids and discrete sequences. A filling sequence checks bottle presence and valve readiness before dispensing.</li>
+<li><strong>Programmable automation controller (PAC).</strong> Often combines sequence control, motion, process loops and data processing. Capabilities overlap with modern PLCs, so compare actual task timing, memory and communications requirements.</li>
+<li><strong>Distributed control system (DCS).</strong> Coordinates multiple process areas with shared engineering tools, operator stations and alarm management. Continuous plants can specify redundant controllers, networks and power supplies for critical areas.</li></ul>
+<h3>How a PID loop responds</h3><p>The tank target is 60% and the measured level is 56%, leaving a four percentage point error. Proportional action responds to the current error. Integral action accumulates persistent error. Optional derivative action responds to the rate of change and can amplify measurement noise. Many level loops use proportional and integral action alone.</p>
+<p>For this inlet pump, a low level calls for more inflow when operating conditions permit. Output limits and anti-windup logic prevent the integral term from continuing to build while the drive is at its limit.</p></article>
+<article id="drive"><small>03 · Physical response</small><h2>Actuators & drives</h2>
+<p>A command tells equipment what to do. Independent feedback tells the controller whether it happened.</p>
+<ul><li><strong>Variable frequency drives (VFDs)</strong> regulate motor speed by controlling the electrical supply. The tank controller requests pump speed and monitors drive readiness, actual speed and measured flow. A running motor with no flow needs investigation.</li>
+<li><strong>Servo and coordinated drives</strong> use feedback to control position, velocity or torque. A packaging line can synchronize a label applicator with a moving conveyor using a shared position reference.</li>
+<li><strong>Motorized valves and relays.</strong> Valves isolate or modulate flow. Limit switches or position transmitters confirm travel. Relays switch discrete circuits, such as a warning beacon or contactor coil.</li></ul>
+<p>Define what happens on loss of power, communication or feedback for each device. The safe response depends on the process hazard assessment. Safety functions require appropriately designed and verified protective systems.</p></article>
+<article id="supervision"><small>04 · Operator visibility</small><h2>HMI & SCADA</h2>
+<p>A human–machine interface (HMI) gives operators a local view of equipment. Supervisory control and data acquisition (SCADA) brings multiple stations together for plant-wide monitoring and authorized commands.</p>
+<ul><li><strong>Trends.</strong> Plot level, target, pump speed and outlet flow on one time axis. Rising outlet flow followed by falling level explains a demand change. A flat reading marked stale points to a data problem.</li>
+<li><strong>Alarms.</strong> Show the affected equipment, priority, time and expected response. Acknowledging an alarm records awareness. The alarm condition clears when the underlying process recovers.</li>
+<li><strong>Recipes and manual operation.</strong> Apply approved recipe versions with validated limits. Restrict manual commands by role, show the active mode and record changes. Keep protective interlocks effective during manual operation.</li></ul></article>
+<article id="records"><small>05 · Optional production systems</small><h2>MES, historians & edge gateways</h2>
+<p>A manufacturing execution system (MES) connects work orders to production events. Batch genealogy links ingredient lots, equipment, recipe revision, inspection results and finished cartons. A historian stores time-stamped measurements and their quality flags so engineers can reconstruct what happened during a batch.</p>
+<h3>Measuring performance</h3><p>Overall equipment effectiveness (OEE) multiplies availability, performance and quality. A line running 90% of planned time at 95% of its ideal rate with 98% good units achieves 83.79% OEE. Recording stop reasons helps distinguish mechanical failures from material shortages.</p>
+<h3>Planning for a WAN outage</h3><p>An edge gateway can read local controller data through OPC UA and publish selected records via MQTT. Local control can continue during an outage when required logic, permissions and operating data remain available on site. New remote orders or approvals may have to wait.</p>
+<p>Size the local queue for the expected outage, monitor remaining capacity and define an overflow policy. On reconnection, replay records with original timestamps and unique IDs. Check for gaps and duplicates before closing the batch.</p>
+<p><strong>Example acceptance test.</strong> In a test environment, interrupt the remote link, verify local trends and alarms, then restore connectivity and compare the historian record count with the gateway log.</p>
+<a class=cta href="index.html#operations">Explore SCM & production →</a></article></section>
+<script>
+const wanButton=document.querySelector('#wan')
+let offline=false
+wanButton.onclick=()=>{
+offline=!offline
+wanButton.textContent=offline?'Restore WAN':'Disconnect WAN'
+document.querySelector('#status').textContent=offline?'Offline · Local control active':'Reconnected · Upload resumed'
+document.querySelector('#effect').textContent=offline?'The pump still responds to the local level sensor. The panel shows current values. Remote trends are stale and the gateway queues samples until storage fills.':'The gateway sends buffered samples with their original timestamps. The historian checks for duplicates and gaps. Local control continues throughout.'
+}
+</script>
+<footer id="contact"><address><strong>Contact Savrico</strong><a href="mailto:info@savrico.com">info@savrico.com</a><a href="tel:6230031782">6230031782</a><a href="contact.html">Project & support inquiries ↗</a></address><a href="index.html#about">About Savrico</a><a href="automation.html">Automation architecture</a><img src="savrico.svg" alt="Savrico"> <a href="#">Back to top ↑</a></footer>
+</html>

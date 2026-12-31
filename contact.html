@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href=mark.svg><title>Contact | Savrico</title>
+<link rel=stylesheet href="base.css"><link rel=stylesheet href="premium.css">
+
+<link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><main><header><a class=logo href="index.html"><img src="savrico.svg" alt="Savrico"></a>
+<nav id=links onclick="this.classList.remove('open')"><a href="index.html#solutions">Solutions</a><a href="index.html#operations">SCM & production</a><a href="industries.html">Industries</a><a href="machines.html">Machines</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><a class=cta href="index.html?focus=General#project">Plan a project <b>↗</b></a><button id=menu aria-label="Toggle menu" onclick="links.classList.toggle('open')">☰</button></header></main><section class=reach>
+<div><small>Contact Savrico</small><h1>Talk to our team</h1>
+<p>Planning a new line, updating controls or troubleshooting a machine? Tell us what’s happening at your plant.</p>
+<address>
+<small>Phone</small><a href="tel:6230031782">6230031782 ↗</a>
+<p>Call to discuss your equipment or arrange a project conversation.</p>
+<small>Email</small><a href="mailto:info@savrico.com">info@savrico.com ↗</a>
+<p>For a quotation, include your scope and target date. You can attach drawings or a project brief in your email app.</p>
+</address>
+<a href="Savrico.vcf" download>Save Savrico to contacts ↓</a></div>
+<form id="inquiry"><h2>Prepare an inquiry</h2>
+<label>Inquiry type<select name="topic"><option>New project or quotation</option><option>Technical support</option><option>SCM and production software</option><option>Site visit or consultation</option><option>General inquiry</option></select></label>
+<label>Your name<input name="person" autocomplete="name" required maxlength="70"></label>
+<label>Company (optional)<input name="company" autocomplete="organization" maxlength="90"></label>
+<label>Reply email<input name="reply" type="email" autocomplete="email" required maxlength="120"></label>
+<label>Message<textarea name="message" required rows="4" maxlength="700" aria-describedby="hint"></textarea></label>
+<p id="hint"></p>
+<button class="cta">Open email draft ↗</button>
+<p>Review and send from your email app. If it doesn’t open, copy the draft below and email info@savrico.com.</p>
+<div hidden id="fallback"><label>Email draft<textarea readonly rows="7" id="draft"></textarea></label><button type="button" id="copyText">Copy draft</button></div>
+</form></section>
+<script>
+const form=document.getElementById('inquiry'),fields=form.elements,box=document.getElementById('fallback'),draft=document.getElementById('draft'),copy=document.getElementById('copyText')
+function guidance(){
+document.getElementById('hint').textContent=[
+'Include the machine type, current process, target output and timeline.',
+'Include the machine model, alarm code, when the issue started and its effect on production. Leave out passwords.',
+'Describe your existing software, the data you need to share and the teams involved.',
+'Include the plant location, visit purpose and preferred dates with your time zone.',
+'Tell us what you need and how you would like us to follow up.'
+][fields.topic.selectedIndex]}
+guidance()
+fields.topic.onchange=guidance
+form.oninput=()=>{box.hidden=true;copy.textContent='Copy draft'}
+form.onsubmit=e=>{
+e.preventDefault()
+const subject=fields.topic.value
+const body=[fields.message.value,'',fields.person.value,fields.company.value,fields.reply.value].join('\r\n')
+draft.value=subject+'\n\n'+body
+box.hidden=false
+location.href='mailto:info@savrico.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+}
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(draft.value);copy.textContent='Draft copied'}catch{draft.select();copy.textContent='Use your device’s Copy command'}}
+</script>
+<footer id="contact"><address><strong>Contact Savrico</strong><a href="mailto:info@savrico.com">info@savrico.com</a><a href="tel:6230031782">6230031782</a><a href="contact.html">Project & support inquiries ↗</a></address><a href="index.html#about">About Savrico</a><a href="automation.html">Automation architecture</a><img src="savrico.svg" alt="Savrico"> <a href="#">Back to top ↑</a></footer>
+</html>
