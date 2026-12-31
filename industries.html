@@ -1,0 +1,14 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href=mark.svg><title>Industries | Savrico</title>
+<link rel=stylesheet href="base.css"><link rel=stylesheet href="premium.css">
+
+<main><header><a class=logo href="index.html"><img src="savrico.svg" alt="Savrico"></a>
+<nav id=links onclick="this.classList.remove('open')"><a href="index.html#solutions">Solutions</a><a href="index.html#operations">SCM & production</a><a href="industries.html">Industries</a><a href="machines.html">Machines</a><a href="projects.html">Projects</a><a href="#contact">Contact</a></nav><a class=cta href="index.html?focus=General#project">Plan a project <b>↗</b></a><button id=menu aria-label="Toggle menu" onclick="links.classList.toggle('open')">☰</button></header></main><section class=directory><small>Application catalog</small><h1>Industries</h1><input type=search placeholder="Search industries…" aria-label="Search Industries"></section><section class=catalog><div class=gallery><a href="automotive.html"><figure><img loading=lazy src="cell0.jpg" alt=""></figure><span>Automotive <b>↗</b></span></a><a href="food-beverage.html"><figure><img loading=lazy src="cell2.jpg" alt=""></figure><span>Food & beverage <b>↗</b></span></a><a href="packaging-logistics.html"><figure><img loading=lazy src="cell4.jpg" alt=""></figure><span>Packaging & logistics <b>↗</b></span></a><a href="metalworking.html"><figure><img loading=lazy src="cell6.jpg" alt=""></figure><span>Metalworking <b>↗</b></span></a><a href="pharmaceuticals.html"><figure><img loading=lazy src="cell8.jpg" alt=""></figure><span>Pharmaceuticals <b>↗</b></span></a><a href="plastics.html"><figure><img loading=lazy src="cell10.jpg" alt=""></figure><span>Plastics <b>↗</b></span></a></div><p hidden>No matches. Try a different search.</p></section><script>
+document.querySelector('input').oninput=function(){
+let count=0
+for(const item of document.querySelectorAll('.gallery a')){
+item.hidden=!item.textContent.toLowerCase().includes(this.value.trim().toLowerCase())
+if(!item.hidden)count++
+}
+document.querySelector('.catalog p').hidden=count>0
+}</script><footer id="contact"><address><strong>Contact Savrico</strong><a href="mailto:info@savrico.com">info@savrico.com</a><a href="tel:6230031782">6230031782</a></address><a href="index.html#about">About Savrico</a><img src="savrico.svg" alt="Savrico"> <a href="#">Back to top ↑</a></footer>
+</html>

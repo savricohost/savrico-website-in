@@ -1,0 +1,77 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href=mark.svg><title>Savrico | Industrial Automation & IT</title>
+<link rel=stylesheet href="base.css"><link rel=stylesheet href="premium.css">
+
+<main><header><a class=logo href="index.html"><img src="savrico.svg" alt="Savrico"></a>
+<nav id=links onclick="this.classList.remove('open')"><a href="index.html#solutions">Solutions</a><a href="index.html#operations">SCM & production</a><a href="industries.html">Industries</a><a href="machines.html">Machines</a><a href="projects.html">Projects</a><a href="#contact">Contact</a></nav><button class=cta onclick="project.showModal()">Plan a project <b>↗</b></button><button id=menu aria-label="Toggle menu" onclick="links.classList.toggle('open')">☰</button></header>
+<section class=hero><img class=plant src="factory.jpg" fetchpriority="high" alt="Engineer reviewing the control panel of a robotic production cell"><div><small>Industrial automation & IT</small><h1>Machine controls.<br><em>Plant software.</em></h1><p>Savrico connects factory equipment with planning software so your team can schedule work around available materials and machine capacity.</p><div class=actions><a class=cta href="machines.html">Explore machines <b>→</b></a><button class=play onclick="demo.showModal()"><svg width="18" height="21" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="16" height="19" rx="2"/><path d="M4 6h10M4 10h2m2 0h2m2 0h2M4 14h2m2 0h2m2 0h2"/></svg>Calculate output</button></div></div></section></main>
+<section id=industries><div class=row><h2>Explore by industry</h2><a href="machines.html">Browse all machines ↗</a></div><div class=gallery><a href="automotive.html"><figure><img loading=lazy src="cell0.jpg" alt=""></figure><span>Automotive <b>↗</b></span></a><a href="food-beverage.html"><figure><img loading=lazy src="cell2.jpg" alt=""></figure><span>Food & beverage <b>↗</b></span></a><a href="packaging-logistics.html"><figure><img loading=lazy src="cell4.jpg" alt=""></figure><span>Packaging & logistics <b>↗</b></span></a><a href="metalworking.html"><figure><img loading=lazy src="cell6.jpg" alt=""></figure><span>Metalworking <b>↗</b></span></a><a href="pharmaceuticals.html"><figure><img loading=lazy src="cell8.jpg" alt=""></figure><span>Pharmaceuticals <b>↗</b></span></a><a href="plastics.html"><figure><img loading=lazy src="cell10.jpg" alt=""></figure><span>Plastics <b>↗</b></span></a></div></section><section id=solutions><a class=projectlink href="projects.html">Explore engineering projects ↗</a><small>Our solutions</small><h2>What we build</h2><div class=grid id=cards></div></section>
+<section id=operations>
+<small>SCM & production</small><h2>From order to delivery</h2>
+<div class=flows>
+<div><h3>Supply chain management</h3>
+<details open><summary>01 &nbsp; Demand and order planning</summary><p>Compare sales forecasts with confirmed orders by product and week. Count orders against the forecast to avoid planning twice for the same demand. Flag dates that exceed available stock or production capacity.</p></details>
+<details><summary>02 &nbsp; Material requirements planning</summary><p>Break each order into components using its bill of materials. Subtract available inventory and confirmed receipts, protect safety stock and work back from the build date using supplier lead times.</p></details>
+<details><summary>03 &nbsp; Purchasing and suppliers</summary><p>Turn shortages into purchase requests, compare quotations and track approvals. If a supplier changes a delivery date, show buyers which work orders need an alternate source or a revised schedule.</p></details>
+<details><summary>04 &nbsp; Receiving and warehousing</summary><p>Scan deliveries against purchase orders. Record the supplier lot, quantity and bin. Hold damaged stock for inspection and reserve released material for specific jobs. Cycle counts help reconcile physical stock with the inventory ledger.</p></details>
+<details><summary>05 &nbsp; Dispatch and delivery</summary><p>Allocate finished goods to sales orders, generate pick lists and verify cartons by barcode. Record carrier handoff and proof of delivery. Track the share of orders delivered in full by the promised date.</p></details>
+<details><summary>06 &nbsp; Returns and traceability</summary><p>Match a returned serial number to its shipment, production batch and component lots. Quarantine affected stock while quality staff decide whether to repair, replace or scrap it.</p></details></div>
+<div><h3>Production management</h3>
+<details open><summary>01 &nbsp; Product and process setup</summary><p>Define the approved bill of materials, drawing revision and sequence of operations. Each step links a workstation to its setup time, cycle time, tooling and inspection instructions.</p></details>
+<details><summary>02 &nbsp; Capacity and scheduling</summary><p>Load jobs into available shifts after accounting for maintenance, changeovers and staffing. Group compatible jobs to reduce setup time and check the busiest station before committing to a date.</p></details>
+<details><summary>03 &nbsp; Work orders and execution</summary><p>The manufacturing execution system (MES) sends released jobs to operator screens. Operators scan material lots and record progress while machine controllers supply cycle counts and stop signals.</p></details>
+<details><summary>04 &nbsp; Quality and rework</summary><p>Record first-piece approval and in-process measurements against tolerances. Route failed units to a hold queue, capture the defect reason and require inspection again after rework.</p></details>
+<details><summary>05 &nbsp; Maintenance and downtime</summary><p>Combine machine alarms with operator stop reasons. Trigger maintenance work orders by running hours, reserve spares and block the affected equipment on the production calendar.</p></details>
+<details><summary>06 &nbsp; Cost and performance</summary><p>Compare actual labor, machine hours, scrap and material use with the standard cost. Report good units to the ERP inventory ledger and calculate overall equipment effectiveness (OEE) by multiplying availability, performance and quality.</p></details></div>
+</div>
+<div class=trial><div><small>Interactive example · Assembly</small><h3>Can we ship 500 pumps today?</h3><p>Each pump needs two seals. The line builds 80 pumps per hour. Adjust released stock and remaining line time to see what limits the order.</p>
+<label>Available seals <strong id=qty></strong><input type=range id=seals min=0 max=1400 step=20 value=760></label>
+<label>Line hours <strong id=hrs></strong><input type=range id=hours min=0 max=10 step=0.25 value=8></label>
+<button onclick="seals.value=760;hours.value=8;calculate()">↺ Reset example</button></div>
+<div class=result aria-live=polite><small>Projected output</small><h3><output id=made></output> / 500 pumps</h3><progress id=fill max=500></progress><p id=advice></p><p>Assumes all other parts are ready, no rejects and immediate dispatch.</p></div></div>
+<p>In a connected plant, the enterprise resource planning (ERP) system owns customer orders and purchasing. The warehouse confirms available parts. The MES reports finished quantities back to ERP so dispatch can allocate stock.</p>
+<button class=cta onclick="area.value='SCM and production';project.showModal()">Plan an integration ↗</button>
+</section>
+<section id=shift><div><small>Software in use</small><h2>Why did the line stop?</h2><p>A shift total tells you how much time you lost. A stop log tells you where to look. Select a cause to see what an operator could check on this example packaging line.</p></div>
+<div class=panel><small>Sample shift · Line 02</small><h3>42 minutes stopped</h3>
+<button aria-pressed=true style="--w:57%">Blocked conveyor<span>24 min</span><i></i></button>
+<button aria-pressed=false style="--w:29%">Label change<span>12 min</span><i></i></button>
+<button aria-pressed=false style="--w:14%">Waiting for cartons<span>6 min</span><i></i></button>
+<p id=insight aria-live=polite></p></div></section>
+<section id=about><small>About Savrico</small><h2>One team for controls and IT</h2><p>Our controls engineers and software developers work together from the first plant walkthrough to commissioning. We map the existing equipment, test changes with operators and document the system for your maintenance team.</p><button class=cta onclick="project.showModal()">Plan a project <b>↗</b></button></section>
+<footer id="contact"><address><strong>Contact Savrico</strong><a href="mailto:info@savrico.com">info@savrico.com</a><a href="tel:6230031782">6230031782</a></address><a href="index.html#about">About Savrico</a><img src="savrico.svg" alt="Savrico"> <a href="#">Back to top ↑</a></footer>
+<dialog id=demo><div class=row><small>Simulation</small><button aria-label=Close onclick="demo.close()">✕</button></div><h2>Assembly line</h2><label>Cycle time · <strong id=seconds>30</strong> seconds<input id=cycle type=range min=10 max=90 value=30></label><label>Downtime · <strong id=minutes>5</strong> min/hour<input id=down type=range min=0 max=60 value=5></label><output id=rate>110</output> units per hour<p>Estimated output for one unit per cycle, excluding time when the line is stopped.</p></dialog>
+<dialog id=project><div class=row><small>Project planner</small><button aria-label=Close onclick="project.close()">✕</button></div><h2>Plan a project</h2><form id=brief><label>Area of interest<select id=area></select></label><label>What would you like to improve?<textarea id=goal required rows=4 placeholder="Describe your equipment and goals"></textarea></label><p>This brief stays on your device.</p><button class=cta>Download project brief ↓</button></form></dialog>
+<script>
+const stops=document.querySelectorAll('.panel button');
+stops.forEach((button,index)=>button.onclick=()=>{
+stops.forEach(b=>b.setAttribute('aria-pressed',b===button));
+insight.textContent=['Eight stops followed a full discharge conveyor. Compare the first stop time with the palletizer alarm log.','Two reel changes took six minutes each. Check whether the next roll was ready before the line stopped.','The carton feeder ran empty three times. Compare the low-level warnings with replenishment times.'][index]});
+stops[0].click();
+const data=[
+['Industrial automation','Control machines and coordinate robotic cells with PLCs and operator panels.','We design sequences, configure drives and test interlocks during commissioning.','M2 36H25M6 36L9 26H19L22 36M11 26L5 13L12 6L29 12L26 19L13 15L17 26M29 14H35V23M29 28L35 23L41 28'],
+['Industrial software','Turn production data into operator dashboards and shift reports.','Connect SCADA and manufacturing execution systems to compare planned orders with actual output.','M3 5H41V32H3ZM14 39H30M22 32V39M17 13L11 19L17 25M27 13L33 19L27 25'],
+['IT & OT integration','Connect plant equipment to business systems across segmented networks.','Map machine tags to production orders and buffer records locally during network outages.','M14 3H30V14H14ZM22 14V22M8 28V22H36V28M1 28H15V40H1ZM29 28H43V40H29Z']];
+for(let [name,desc,info,path] of data){
+cards.innerHTML+='<article><svg viewBox="0 0 44 44"><path d="'+path+'"/></svg><h3>'+name+'</h3><p>'+desc+'</p><details><summary>Service details</summary>'+info+'</details></article>';
+area.add(new Option(name,name))}
+demo.oninput=()=>{seconds.textContent=cycle.value;minutes.textContent=down.value;rate.value=Math.floor((60-down.value)*60/cycle.value)}
+for(const item of ['Supply chain management','Production management','SCM and production'])area.add(new Option(item,item))
+function plan(stock,time){
+ const units=Math.min(500,Math.floor(stock/2),Math.floor(time*80))
+ const needs=[]
+ if(stock<1000)needs.push('Release another '+(1000-stock)+' seals.')
+ if(time<6.25)needs.push('Schedule another '+((6.25-time)*60)+' minutes of line time.')
+ return [units,needs.length?(500-units)+' pumps short. '+needs.join(' '):'The full order fits. Production takes 6 hours and 15 minutes.']
+}
+function calculate(){
+ qty.textContent=seals.value;hrs.textContent=hours.value
+ const [units,message]=plan(+seals.value,+hours.value)
+ made.value=fill.value=units;advice.textContent=message
+}
+seals.oninput=hours.oninput=calculate;calculate()
+brief.onsubmit=e=>{e.preventDefault();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value+'\n\n'+goal.value],{type:'text/plain'}));a.download='Savrico-project-brief.txt';a.click()}
+const focusName=new URLSearchParams(location.search).get('focus')
+if(focusName && location.hash==='#project'){
+area.add(new Option(focusName,focusName,true,true));project.showModal()
+}
+</script></html>
